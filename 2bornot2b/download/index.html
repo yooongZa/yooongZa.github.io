@@ -23,6 +23,7 @@
     .card { padding: 24px; background: #fffdf8; border: 1px solid #e9e0d2; border-radius: 24px; }
     #status { margin: 0 0 20px; font-size: .94rem; }
     .stores { display: grid; gap: 12px; }
+    [hidden] { display: none !important; }
     .store { display: block; padding: 15px 20px; background: #42392f; color: #fffdf8; border-radius: 14px; text-decoration: none; font-weight: 650; }
     .store:hover { background: #615044; }
     a:focus-visible { outline: 3px solid #ac5829; outline-offset: 4px; }
@@ -70,6 +71,21 @@
       // Link-preview crawlers and non-Apple devices keep the download page.
       const crawler = /bot|crawler|spider|facebookexternalhit|kakaotalk-scrap|kakaostory-og-reader|developers\.kakao\.com\/robots/i.test(ua);
       const isApple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      if (/Android/i.test(ua)) {
+        const availability = {
+          ko: "현재 Google Play에서 공개 다운로드를 제공하지 않습니다.",
+          en: "A public Google Play download is currently unavailable.",
+          ja: "現在、Google Play での一般公開は行っていません。",
+          "zh-Hans": "目前暂未在 Google Play 提供公开下载。",
+          "zh-Hant": "目前尚未在 Google Play 開放下載。",
+          th: "ขณะนี้ยังไม่เปิดให้ดาวน์โหลดแบบสาธารณะบน Google Play",
+          es: "La descarga pública en Google Play aún no está disponible.",
+          pt: "O download público pelo Google Play ainda não está disponível."
+        };
+        document.getElementById("status").textContent = availability[key] || availability.en;
+        document.querySelector(".stores").hidden = true;
+        document.getElementById("requirement").hidden = true;
+      }
       const target = !crawler && isApple ? "apple" : null;
       if (target) {
         document.getElementById("status").textContent = text[2];
